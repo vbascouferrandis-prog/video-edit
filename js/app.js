@@ -144,6 +144,7 @@ window.addEventListener("keydown", (e) => {
   if (e.code === "Space") { e.preventDefault(); state.playing ? pause() : play(); }
   else if (e.key === "s" || e.key === "S") { splitAtPlayhead(); syncPreview(true); }
   else if (e.key === "Delete" || e.key === "Backspace") { deleteSelected(); syncPreview(true); }
+  else if (e.key === "Escape") { els.exportModal.hidden = true; els.dropOverlay.hidden = true; }
 });
 
 // Menu export
@@ -193,6 +194,10 @@ window.addEventListener("drop", (e) => {
   dragCounter = 0;
   els.dropOverlay.hidden = true;
   if (e.dataTransfer.files.length) importFiles(e.dataTransfer.files);
+});
+window.addEventListener("dragend", () => {
+  dragCounter = 0;
+  els.dropOverlay.hidden = true;
 });
 
 renderTimeline();
